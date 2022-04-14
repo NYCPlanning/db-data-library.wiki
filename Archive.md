@@ -3,3 +3,24 @@ Archive function's purpose is moving the s3 bucket.
 It calls the `ingestor` class 
 
 depends on parameter passes whether 
+
+## latest
+one important task that this script is handling is the versioning on the s3 space. This involves knowing all the available versions on the space and also setting the `latest` which many other DCP workflows depending on to correctly access the datasets. Using a boolean flag to place the latest if asked, and then also update the metadata to give the latest the version number. Then also remove from the latest folder any other previous version are accomplished by the code below. 
+
+```python
+self.s3.put(
+     _file,
+     key.replace(version, "latest"),
+     acl,
+     metadata={"version": version},
+)
+keys_in_latest = self.s3.ls(f"datasets/{name}/latest")
+if len(keys_in_latest) > 0:
+    diff_version = [
+    k
+    for k in keys_in_latest
+    if self.s3.info(k)["Metadata"].get("version", "") != version
+    ]
+
+self.s3.rm(*diff_version)
+```
