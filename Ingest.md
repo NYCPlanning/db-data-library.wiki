@@ -1,5 +1,3 @@
-## ingest.py
-
 As the name suggested. The ingest handles *getting the dataset from a source*. As simple as it sounds,  this work is one of the most extensive part of the repo. We will dive into the details of how the 
 
 ## Class `Ingestor`
