@@ -3,6 +3,8 @@ the `class Config` is more complex in nature but it essentially does two things.
 A few @property decorator function is used in a few places 
 to [learn more about the @property](https://www.programiz.com/python-programming/property) usage for Python. 
 
+## Source Types
+
 the the first items in the source from template determines what the type of source we are getting. It could script, url, or socrata link. 
 ```python
 def source_type(self) -> str:
@@ -13,6 +15,8 @@ def source_type(self) -> str:
 ```
 
 Then, if the source has Python script associated with the process, then the script is called in the lines below inside the `compute` function. 
+
+### Python Script
 
 ```python
 script_name = _config["dataset"]["source"]["script"]
