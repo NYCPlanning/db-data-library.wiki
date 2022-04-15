@@ -5,7 +5,7 @@ It calls the `ingestor` class. Then the ingestor class
 ```python
 ingestor_of_format = getattr(self.ingestor, output_format)
 ```
-the output format determines which ingestor function is called into actions. Then ingestor call is made in the line below to start ingesting and also return the required parameters needed for archive. 
+the output format determines which ingestor function is called into actions. Then ingestor call is made in the line below to start ingesting and also return the required parameters needed for archiving. 
 ```python
         # Initiate ingestion
         output_files, version, acl = ingestor_of_format(path, *args, **kwargs)
