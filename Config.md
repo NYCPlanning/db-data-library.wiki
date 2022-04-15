@@ -1,4 +1,6 @@
-the `class Config` is more complex in nature but it essentially does two things. It first constructed a list of variables from the yml files which are needed throughout the data library process. Then the second operation is based on the parsed source type (url, socrata, and python script) will get processed to get source type dependent configurations back to ingestor. 
+the `class Config` is more complex in nature but it essentially does one things. It constructed a list of variables from the yml files which are needed throughout the data library process. 
+
+For some datasets, however, there is additional step for specific datasets when processing is required on the dataset so a python script will get processed to get source type dependent configurations back to ingestor. 
 
 A few @property decorator function is used in a few places 
 to [learn more about the @property](https://www.programiz.com/python-programming/property) usage for Python. 
