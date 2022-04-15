@@ -1,9 +1,6 @@
-the `class Config` is designed to send around the yaml template. This begins as an exercise to first parse and then render the yml template that are getting passed to it by the ingestor object when the data library action is initiated. 
+the `class Config` is more complex in nature but it essentially does two things. It first constructed a list of variables from the yml files which are needed throughout the data library process. Then the second operation is based on the parsed source type (url, socrata, and python script) will get processed to get source type dependent configurations back to ingestor. 
 
-## config.py
-
-the purpose of config
-
+A few @property decorator function is used in a few places 
 to [learn more about the @property](https://www.programiz.com/python-programming/property) usage for Python. 
 
 the the first items in the source from template determines what the type of source we are getting. It could script, url, or socrata link. 
