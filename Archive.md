@@ -3,14 +3,14 @@ Archive function's purpose is moving the s3 bucket.
 It calls the `ingestor` class. Then the ingestor class 
 
 ```python
-        # Get ingestor by format
-        ingestor_of_format = getattr(self.ingestor, output_format)
-
+ingestor_of_format = getattr(self.ingestor, output_format)
+```
+the output format determines which ingestor function is called into actions. Then ingestor call is made in the line below to start ingesting and also return the required parameters needed for archive. 
+```python
         # Initiate ingestion
         output_files, version, acl = ingestor_of_format(path, *args, **kwargs)
 ```
 
-depends on parameter passes whether 
 
 ## latest
 one important task that this script is handling is the versioning on the s3 space. This involves knowing all the available versions on the space and also setting the `latest` which many other DCP workflows depending on to correctly access the datasets. Using a boolean flag to place the latest if asked, and then also update the metadata to give the latest the version number. Then also remove from the latest folder any other previous version are accomplished by the code below. 
