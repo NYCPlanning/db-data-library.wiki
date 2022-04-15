@@ -1,6 +1,14 @@
 Archive function's purpose is moving the s3 bucket. 
 
-It calls the `ingestor` class 
+It calls the `ingestor` class. Then the ingestor class 
+
+```python
+        # Get ingestor by format
+        ingestor_of_format = getattr(self.ingestor, output_format)
+
+        # Initiate ingestion
+        output_files, version, acl = ingestor_of_format(path, *args, **kwargs)
+```
 
 depends on parameter passes whether 
 
