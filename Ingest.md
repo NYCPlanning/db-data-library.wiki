@@ -41,7 +41,7 @@ here when the `ingestor` being called for a **postgres source** then the class o
 )
 ```
 
-However, the complexity of ingesting for data library does not stop here. Because in certain instances, the source data will only need to be properly loaded, has a s3 space set up as its final destination. It will also require certain transformation that is packaged by its designated Python scripts. This is done in the line below and it would require us to understand the Config file in the repo. Feel free to go to the [config wiki page]() now to gain the full knowledge of its working but we will brush it over to tackle the remaining of ingest process. 
+However, the complexity of ingesting for data library does not stop here. Because in certain instances, the source data will not only need to be properly loaded and has a s3 space set up as its final destination, but it will also require certain transformation that is done by its designated Python scripts. The way a Python script is called into action is by using config.py which is [explained in this part of the wiki](). We will dwell on this here but go on to the remaining of ingest process. 
 
 ```python
 c = Config(path, kwargs.get("version", None))
