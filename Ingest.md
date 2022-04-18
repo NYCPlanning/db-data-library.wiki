@@ -39,14 +39,14 @@ here when the `ingestor` being called for a **postgres source** then the class o
 )
 ```
 
-However, the complexity of ingesting for data library does not stop here. Because in certain instances, the source data will not only need to be properly loaded and has a s3 space set up as its final destination, but it will also require certain transformation that is done by its designated Python scripts. The way a Python script is called into action is by using `Config` which is [explained in this part of the wiki](). We will not dwell on this here but go on to the remaining of ingest process. 
+However, the complexity of ingesting for data library does not stop here. Because in certain instances, the source data will not only need to be properly loaded and has a s3 space set up as its final destination, but it will also require certain transformation that is done by its designated Python scripts. The way a Python script is called into action is by using `Config` which is [explained in this part of the wiki](https://github.com/NYCPlanning/db-data-library/wiki/Config). The part of ingest process calls the config in snippet below:
 
 ```python
 c = Config(path, kwargs.get("version", None))
 dataset, source, destination, _ = c.compute_parsed
 ```
 
-When all appropriate parameters are set, then the loading step is run in the script below.
+We will not dwell on this here but go on to the remaining of ingest process. When all appropriate parameters are set, then the loading step is run in the script below.
 
 ```python
 gdal.VectorTranslate(
