@@ -1,11 +1,20 @@
-Archive function's purpose is moving the s3 bucket. 
+Archive function's purpose is moving the ingested dataset into the s3 bucket. 
 
-It calls the `ingestor` class. Then the ingestor class 
+In looking at the design of the `archive` action, we will get a sense of the function-driven design pattern that the data library is implemented with. 
+
+# call to `Ingestor`
+
+```python
+self.ingestor = Ingestor()
+```
+
+However, the initializing a `Ingestor` class object won't actually be completed at the step above. The `ingestor` is taking an input, the `output_format`, from the archive action to determine which wrapper ingestion functions to run. 
 
 ```python
 ingestor_of_format = getattr(self.ingestor, output_format)
 ```
-the output format determines which ingestor function is called into actions. Then ingestor call is made in the line below to start ingesting and also return the required parameters needed for archiving. 
+
+After the output format determines which ingestor function is called into actions. Then ingestor call is made in the line below to start ingesting and also return the required parameters needed for archiving. 
 ```python
         # Initiate ingestion
         output_files, version, acl = ingestor_of_format(path, *args, **kwargs)
