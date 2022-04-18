@@ -12,7 +12,7 @@ the properties shared among all, datasets are
 
 `dstDS`: this is the final destination where the dataset will be eventually sent to
 
-`outputformat`
+
 
 to use postgres source dataset as example would helps understand what the wrapper function is trying to accomplish
 
@@ -47,6 +47,15 @@ dataset, source, destination, _ = c.compute_parsed
 ```
 
 We will not dwell on this here but go on to the remaining of ingest process. When all appropriate parameters are set, then the loading step is run in the script below.
+
+```python
+            srcDS = generic_source(
+                path=source["url"]["gdalpath"],
+                options=source["options"],
+                fields=destination["fields"],
+            )
+```
+then using the `gdal.VectorTranslate` to send the final output to its detination with all appropriate final adjustment on the dataset in the follow step. 
 
 ```python
 gdal.VectorTranslate(
