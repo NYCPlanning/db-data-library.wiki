@@ -1,4 +1,4 @@
-the `class Config` is more complex in nature but it essentially does one things. It constructed a list of variables from the yml files which are used in the data library [ingest](https://github.com/NYCPlanning/db-data-library/wiki/Ingest) process. 
+`Config` might seems intimidating with first look but it essentially does one things. It constructed a list of variables from the yml files which are used in the data library [ingest](https://github.com/NYCPlanning/db-data-library/wiki/Ingest) process. 
 
 For some datasets, however, there is additional step for specific datasets when processing is required on the dataset so a python script will get processed to get source type dependent configurations back to ingestor. This is acheived using `@property` decorator function. To read more about @property check out the blog post [here](https://www.programiz.com/python-programming/property). 
 
