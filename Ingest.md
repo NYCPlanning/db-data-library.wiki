@@ -46,7 +46,7 @@ c = Config(path, kwargs.get("version", None))
 dataset, source, destination, _ = c.compute_parsed
 ```
 
-When all appropriate parameters are set, then the loading step is run in the script below to run.
+When all appropriate parameters are set, then the loading step is run in the script below.
 
 ```python
 gdal.VectorTranslate(
@@ -67,7 +67,7 @@ gdal.VectorTranslate(
 )
 ```
 
-One notable thing here is this function is run without a return object. THis is because the output will be sent to the dtsDS as function finished running. 
+One notable thing here is this function is run without a return object. This is because the output will be sent to the dtsDS, or the first argument passed, as function finished running. 
 
 
 
