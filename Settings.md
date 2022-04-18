@@ -14,10 +14,10 @@ This file includes the all set-up work for connecting to a s3 bucket and also th
 ## sources.py
 This is where the sources of the datasets and there are helpers functions to process. 
 ### generic_source
-read in from the source if source is a simple flat file. 
+This handles the vast majority of data library use cases. It can be broadly broken down into three categories: the s3 public stored flat files, the flat file lives remotely on a site address specified by url, and flat files lives in a local folder. 
 
 ### postgres_source
-if the file is a living inside a postgres database. 
+if the file is a living inside a postgres database.
 
 ## utils.py
 two helpers functions
