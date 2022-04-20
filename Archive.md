@@ -24,20 +24,15 @@ After the output format determines which ingestor function is called into action
 ## latest
 one important task that this script is handling is the versioning on the s3 space. This involves knowing all the available versions on the space and also setting the `latest` which many other DCP workflows depending on to correctly access the datasets. Using a boolean flag to place the latest if asked, and then also update the metadata to give the latest the version number. Then also remove from the latest folder any other previous version are accomplished by the code below. 
 
-```python
-self.s3.put(
-     _file,
-     key.replace(version, "latest"),
-     acl,
-     metadata={"version": version},
-)
-keys_in_latest = self.s3.ls(f"datasets/{name}/latest")
-if len(keys_in_latest) > 0:
-    diff_version = [
-    k
-    for k in keys_in_latest
-    if self.s3.info(k)["Metadata"].get("version", "") != version
-    ]
+It is worth to highlight there are a few different ways the program can know the versioning of a file. It can either be manually set by user from the main accessor function e.g. `library archive -v 20220420`. It can also get the version from the Config yml template or using date of the archive action being run as the default version date. When a dataset is queried from socrata API, the snippet below is run to determine the latest available update for that dataset.
 
-self.s3.rm(*diff_version)
+```python
+    def version_socrata(self, uid: str) -> str:
+        """using the socrata API, collect the 'data last update' date"""
+        metadata = requests.get(
+            f"https://data.cityofnewyork.us/api/views/{uid}.json"
+        ).json()
+        version = datetime.fromtimestamp(metadata["rowsUpdatedAt"]).strftime("%Y%m%d")
+        return version
 ```
+
