@@ -18,3 +18,5 @@ The uses of the [wrapper functions](https://github.com/NYCPlanning/db-data-libra
 The repo is useful for anyone who wants to gain an understanding of the data engineering's catalogue of sources which are also the ingredients fed into production pipelines to produce the wide range of data products created by EDM. For users outside the organization and context of data engineering team at DCP, one might also use the repo to establish their own archival process for the datasets. Researchers who often use NYC public dataset and want to establish a version control process can certainly benefit from using or building on top of the data library. 
 
 ![image](https://user-images.githubusercontent.com/13207770/123819884-1dcd8880-d8c8-11eb-887f-10d3ac465e2e.png)
+
+## Uploading Instructions for Datasets to DigitalOcean
