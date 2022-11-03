@@ -20,3 +20,13 @@ The repo is useful for anyone who wants to gain an understanding of the data eng
 ![image](https://user-images.githubusercontent.com/13207770/123819884-1dcd8880-d8c8-11eb-887f-10d3ac465e2e.png)
 
 ## Uploading Instructions for Datasets to DigitalOcean
+
+Steps to QAQC Datasets before uploading to s3
+
+* Typically, you will want to test that the data is correct locally before pushing to s3. To do this, you can just run the `library archive -n [name_of_dataset] -o csv` to view the data making sure to check that the geometry columns have lat/long coordinates that make sense for NYC geography. There can be issues with the source geometry to destination geometry for a variety of reasons, the aforementioned check of geometry columns helps debug this before it impacts our data products downstream. Once the engineer has confirmed that the geometry columns look good and that data looks good, they can upload to s3.
+
+Upload to s3
+
+* Datasets in `edm-recipes` are used for our data products as source data and, generally, read in as `.sql` files in the `dataloading` step which is why you will often see dataset folders populated with only .sql files, however, best practice is to upload an `.sql` file AND a `.csv` (along with any other files in previous versions) to make any future debugging of data easier for the engineers as tabular data is more human readable. 
+
+
